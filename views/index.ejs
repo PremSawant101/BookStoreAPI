@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Book Store</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <h1>Book Store</h1>
+            <a href="/add" class="btn btn-primary">+ Add Book</a>
+        </div>
+
+        <div class="card">
+            <table>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th></th>
+                </tr>
+
+                <% books.forEach(book=> { %>
+                    <tr>
+                        <td>
+                            <%= book.title %>
+                        </td>
+                        <td>
+                            <%= book.author %>
+                        </td>
+                        <td>₹<%= book.price %>
+                        </td>
+                        <td class="actions">
+                            <a href="/edit/<%= book._id %>" class="btn">Edit</a>
+                            <a href="/delete/<%= book._id %>" class="btn">Delete</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
